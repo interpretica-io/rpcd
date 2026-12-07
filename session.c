@@ -666,6 +666,9 @@ rpc_session_set(struct rpc_session *ses, struct blob_attr *val)
 {
 	struct rpc_session_data *data;
 
+	if (!blob_is_extended(val) || !blobmsg_name(val)[0])
+		return;
+
 	data = avl_find_element(&ses->data, blobmsg_name(val), data, avl);
 	if (data) {
 		avl_delete(&ses->data, &data->avl);
